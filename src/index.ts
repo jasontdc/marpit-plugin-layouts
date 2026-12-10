@@ -7,6 +7,7 @@ import { defaultLayouts } from './layouts'
 import type { LayoutDefinition, LayoutPluginOptions } from './types'
 
 export { defaultLayouts } from './layouts'
+export { layoutsCss } from './layouts-css'
 export {
   LAYOUT_NAMES,
   type BlockKind,

@@ -27,17 +27,13 @@ npm install github:<user>/marpit-plugin-layouts
 
 ### With `@marp-team/marpit`
 
-```ts
-import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
-import { Marpit } from '@marp-team/marpit'
-import marpitLayoutsPlugin from 'marpit-plugin-layouts'
+Import `layoutsCss` directly from the package entry (works in Node, browsers, Web Workers, Vite, Vitest, and esbuild without `node:fs`), or load `marpit-plugin-layouts/layouts.css` as a standalone stylesheet:
 
-const require = createRequire(import.meta.url)
-const layoutsCss = readFileSync(require.resolve('marpit-plugin-layouts/layouts.css'), 'utf8')
+```ts
+import { Marpit } from '@marp-team/marpit'
+import marpitLayoutsPlugin, { layoutsCss } from 'marpit-plugin-layouts'
 
 const marpit = new Marpit().use(marpitLayoutsPlugin)
-marpit.themeSet.default = marpit.themeSet.add(layoutsCss)
 
 const { html, css } = marpit.render(`
 # Welcome to My Deck
@@ -51,18 +47,15 @@ Automatic title layout on slide 1
 - Auto-detected as \`points\`
 - Styled with CSS Grid & Flexbox
 `)
+
+const fullCss = `${css}\n${layoutsCss}`
 ```
 
 ### With `@marp-team/marp-core`
 
 ```ts
-import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import Marp from '@marp-team/marp-core'
-import marpitLayoutsPlugin from 'marpit-plugin-layouts'
-
-const require = createRequire(import.meta.url)
-const layoutsCss = readFileSync(require.resolve('marpit-plugin-layouts/layouts.css'), 'utf8')
+import marpitLayoutsPlugin, { layoutsCss } from 'marpit-plugin-layouts'
 
 const marp = new Marp().use(marpitLayoutsPlugin)
 const { html, css } = marp.render(markdown)
