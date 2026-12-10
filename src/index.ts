@@ -1,5 +1,4 @@
 import type { Marpit } from '@marp-team/marpit'
-import { marpitPlugin } from '@marp-team/marpit/plugin'
 import type MarkdownIt from 'markdown-it'
 import type { StateCore, Token } from 'markdown-it'
 import { analyzeSlide } from './analyzer'
@@ -49,7 +48,13 @@ function registerCoreRule(md: MarkdownIt, ruleName: string, fn: (state: StateCor
 export const marpitLayoutsPlugin: Marpit.Plugin<
   [options?: LayoutPluginOptions],
   { marpit: Marpit }
-> = marpitPlugin((md: MarkdownIt & { marpit: Marpit }, _options?: LayoutPluginOptions) => {
+> = (md: MarkdownIt & { marpit?: Marpit }, _options?: LayoutPluginOptions) => {
+  // Equivalent to `marpitPlugin()` from '@marp-team/marpit/plugin', which is not resolvable
+  // via extensionless subpath in Node ESM (Marpit has no `exports` map).
+  if (!md.marpit) {
+    throw new Error('Marpit plugin has detected incompatible markdown-it instance.')
+  }
+
   md.marpit.customDirectives.local.layout = (value: unknown) => {
     if (typeof value !== 'string') return {}
     const trimmed = value.trim()
@@ -139,6 +144,6 @@ export const marpitLayoutsPlugin: Marpit.Plugin<
 
     state.tokens = outputTokens
   })
-})
+}
 
 export default marpitLayoutsPlugin
